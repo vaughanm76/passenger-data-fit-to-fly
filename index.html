@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passenger Data Journey: In-flight Safety and Fit-to-Fly Decisions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2F5BD3;--blue-d:#2347AE;--navy:#0B1250;--red:#C2321F;--yellow:#FAC832;--ink:#1B1F3B;--muted:#5A6072;--line:#DDE1EE;--tint:#F2F4FF;--bg:#FFFFFF;--soft:#F7F8FB}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--blue)}a:hover{color:var(--blue-d)}
+h1,h2,h3,h4{margin:0;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+/* classification + nav */
+.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(11,18,80,.06)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+.brand{font-weight:800;font-size:15px;color:var(--navy);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--blue)}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.navlinks a{font-size:13.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px}
+.navlinks a:hover{background:var(--tint);color:var(--navy)}
+.navlinks a.active{background:var(--tint);color:var(--blue)}
+.jump{display:none;margin-left:auto}
+select{font:inherit;font-size:14px;font-weight:600;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 34px 9px 12px;min-height:44px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230B1250' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;cursor:pointer}
+select:hover{border-color:var(--blue)}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;padding:48px 0 40px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#C9CFFF}
+.hero h1{font-size:clamp(30px,4.2vw,52px);font-weight:800;letter-spacing:-.02em;margin:12px 0 14px;max-width:1100px}
+.hero p.lead{font-size:clamp(16px,1.6vw,19px);color:#E4E7FF;max-width:1000px}
+.focus-card{margin-top:28px;background:#fff;color:var(--ink);border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:18px;max-width:1100px;border-left:0}
+.focus-card .badge{background:var(--yellow);color:#2A1F00;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border-radius:8px;padding:6px 10px;align-self:start;justify-self:start}
+.focus-card h2{font-size:20px;color:var(--navy);margin-bottom:6px}
+.focus-card p{font-size:15px}
+.howto{margin-top:18px;font-size:14px;color:#D3D8FF}
+.howto b{color:#fff}
+
+/* sections */
+section.sec{padding:56px 0;border-bottom:1px solid var(--line)}
+section.sec:nth-of-type(even){background:var(--soft)}
+.sechead{display:flex;gap:18px;align-items:flex-start;margin-bottom:24px}
+.secnum{flex-shrink:0;width:52px;height:52px;border-radius:14px;background:var(--navy);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.sechead h2{font-size:clamp(24px,2.6vw,34px);font-weight:800;color:var(--navy);letter-spacing:-.01em}
+.sechead p{margin-top:6px;color:var(--muted);font-size:16px;max-width:900px}
+h3.sub{font-size:20px;font-weight:800;color:var(--navy);margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+h3.sub::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--blue)}
+
+/* toolbar */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.toolbar label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.btn{font:inherit;font-size:14px;font-weight:700;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;border:1.5px solid var(--blue);background:#fff;color:var(--blue)}
+.btn:hover{background:var(--tint)}
+.btn.solid{background:var(--blue);color:#fff}
+.btn.solid:hover{background:var(--blue-d)}
+.toolbar .spacer{flex:1}
+.hint{font-size:13px;color:var(--muted)}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.c{font-size:13px;line-height:1.3;padding:4px 9px;border-radius:7px;font-weight:500;transition:opacity .15s}
+.pnr{background:#E8EBFF;color:#1A2BD6}
+.api{background:#FFF1C7;color:#5C4300}
+.bio{background:#FDE3DE;color:#A3271A}
+.ops{background:#E7E9F0;color:#1B1F3B}
+.asr{background:#DDF3EA;color:#0E5A3C;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.dim{opacity:.22}
+.stage.faded > summary{opacity:.45}
+
+/* stage strip */
+.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:8px;scrollbar-width:thin}
+.strip a{flex-shrink:0;text-decoration:none;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;color:var(--navy);display:flex;flex-direction:column;gap:2px;min-width:132px}
+.strip a small{font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.04em}
+.strip a:hover{border-color:var(--blue)}
+.strip a.crit{border-color:var(--red);background:#FFF8F6}
+.strip a.crit small{color:var(--red)}
+
+/* accordions */
+details.acc{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+details.acc > summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;align-items:center;gap:14px;min-height:60px}
+details.acc > summary::-webkit-details-marker{display:none}
+details.acc > summary:hover{background:var(--tint)}
+details.acc > summary .num{flex-shrink:0;width:38px;height:38px;border-radius:19px;background:var(--blue);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+details.acc > summary .t{flex:1;min-width:0}
+details.acc > summary .t b{display:block;font-size:17px;color:var(--navy)}
+details.acc > summary .t span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+details.acc > summary .when{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+details.acc > summary::after{content:"";flex-shrink:0;width:12px;height:12px;border-right:2.5px solid var(--navy);border-bottom:2.5px solid var(--navy);transform:rotate(45deg);margin:0 4px 6px 6px;transition:transform .2s}
+details.acc[open] > summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+details.acc[open] > summary{border-bottom:1px solid var(--line)}
+details.acc.crit{border:2px solid var(--red)}
+details.acc.crit > summary .num{background:var(--red)}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-left:8px;vertical-align:middle}
+details.acc > summary .t span.tag{display:inline-block;font-size:11px;margin-top:0}
+.tag.red,details.acc > summary .t span.tag.red{background:var(--red);color:#fff}
+.tag.yel,details.acc > summary .t span.tag.yel{background:var(--yellow);color:#2A1F00}
+.tag.grey,details.acc > summary .t span.tag.grey{background:#E7E9F0;color:var(--ink)}
+.body{padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 26px}
+.body h4{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.body p,.body li{font-size:14.5px}
+.body ul{margin:0;padding-left:18px}
+.full{grid-column:1/-1}
+.focusq{background:var(--tint);border-radius:10px;padding:12px 14px}
+.focusq h4{color:var(--blue)}
+.focusq p{color:var(--navy)}
+.more{font-weight:700}
+
+/* in-flight steps */
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;position:relative}
+.steprail{height:5px;border-radius:3px;background:linear-gradient(90deg,var(--blue) 0 85.7%,#B8BDCC 85.7% 100%);margin:6px 0 14px}
+.raillab{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);gap:10px;flex-wrap:wrap}
+.raillab span:last-child{color:var(--muted)}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.step.key{border:2px solid var(--red);background:#FFF8F6}
+.step.ground{background:var(--soft)}
+.step .sn{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.04em}
+.step.key .sn{color:var(--red)}
+.step.ground .sn{color:var(--muted)}
+.step h4{font-size:16px;color:var(--navy)}
+.step p{font-size:13.5px}
+
+/* panels grid */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h4{font-size:16px;color:var(--navy);margin-bottom:6px}
+.card p{font-size:14px}
+.dark{background:var(--navy);color:#E4E7FF;border:0}
+.dark h4{color:var(--yellow)}
+
+/* loop */
+.loop{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;counter-reset:lp}
+.lp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
+.lp .k{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.05em;text-transform:uppercase}
+.lp h4{font-size:15.5px;color:var(--navy);margin:4px 0 6px}
+.lp p{font-size:13.5px}
+.lp.decide{border:2px solid var(--blue);background:var(--tint)}
+.lp.ev{border:2px solid #2E9E6E}
+.lp:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--blue);background:var(--soft);font-size:15px;line-height:1;padding:2px 0;z-index:2}
+.loopback{margin-top:12px;font-size:14px;color:var(--navy);background:#fff;border:1.5px dashed var(--blue);border-radius:12px;padding:12px 14px}
+
+/* levels */
+.lvbtns{display:flex;flex-wrap:wrap;gap:8px}
+.lvbtn{font:inherit;font-size:14px;font-weight:800;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;border:2px solid transparent}
+.lv1{background:#FAC832;color:#2A1F00}.lv2{background:#E8742A;color:#1F0E00}.lv3{background:#C2321F;color:#fff}.lv4{background:#4A0D08;color:#fff}
+.lvbtn[aria-pressed="false"]{opacity:.45}
+.lvbtn[aria-pressed="true"]{border-color:var(--navy);box-shadow:0 0 0 2px #fff inset}
+.lvcard{display:none;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.lvcard.show{display:block}
+.lvhead{padding:18px 20px}
+.lvhead small{font-size:12px;font-weight:800;letter-spacing:.1em}
+.lvhead h4{font-size:22px;margin-top:4px}
+.lvrows{display:grid;grid-template-columns:220px 1fr;border-top:1px solid var(--line)}
+.lvrows > div{padding:12px 18px;border-bottom:1px solid var(--line);font-size:14.5px}
+.lvrows > .rh{background:var(--tint);font-size:13px;font-weight:800;color:var(--navy)}
+.lvrows > .rh small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+.lvrows > .q{background:var(--navy);color:#E4E7FF}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--tint);color:var(--navy);font-size:13px}
+.tablewrap{overflow-x:auto;border-radius:12px;-webkit-overflow-scrolling:touch}
+.tablewrap table{min-width:900px}
+.juris{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.juris .card{border-top:6px solid #ccc}
+.juris .card:nth-child(1){border-top-color:#FAC832}.juris .card:nth-child(2){border-top-color:#E8742A}.juris .card:nth-child(3){border-top-color:#C2321F}.juris .card:nth-child(4){border-top-color:#4A0D08}
+.juris .card small{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.callouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.callout{background:#FFFBEB;border:2px solid var(--yellow);border-radius:12px;padding:14px 16px}
+.callout h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.callout p{font-size:14px}
+
+/* use cases */
+.ucgroup{margin-top:8px}
+.ucgroup > h3{font-size:16px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:22px 0 10px}
+
+footer{background:var(--navy);color:#C9CFFF;padding:28px 0 40px;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff}
+.totop{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--navy);color:#fff;text-decoration:none;font-weight:800;font-size:14px;border-radius:24px;padding:12px 16px;box-shadow:0 4px 14px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
+
+@media (max-width:1200px){
+ .navlinks{display:none}.jump{display:block}
+ .steps,.loop{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steprail,.lp::after{display:none}
+ .lp:not(:last-child)::after{display:none}
+ .juris{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid3,.callouts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+ .wrap{padding:0 18px}
+ .body,.grid2,.grid3,.callouts,.juris,.steps,.loop{grid-template-columns:1fr}
+ .lvrows{grid-template-columns:1fr}
+ .lvrows > .rh{border-bottom:0;padding-bottom:4px}
+ .focus-card{grid-template-columns:1fr}
+ details.acc > summary .when{display:none}
+ .brand{font-size:13px;white-space:normal;flex:1;min-width:0}
+ .nav .wrap{gap:10px}
+ .jump select{max-width:168px;font-size:13px}
+ section.sec{padding:40px 0}
+}
+@media print{.nav,.toolbar,.totop{display:none}details.acc{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+<div class="wrap">
+<a class="brand" href="#top">Passenger Data · <span>Fit to Fly</span></a>
+<div class="navlinks">
+<a href="#focus">1 Study focus</a>
+<a href="#journey">2 Data journey</a>
+<a href="#inflight">3 In flight</a>
+<a href="#loop">4 Fit-to-fly loop</a>
+<a href="#levels">5 Four levels</a>
+<a href="#usecases">6 Use cases</a>
+</div>
+<label class="jump"><span class="sr">Jump to section</span>
+<select id="jump" aria-label="Jump to section">
+<option value="">Jump to section…</option>
+<option value="#focus">1 · Study focus</option>
+<option value="#journey">2 · Passenger data journey</option>
+<option value="#inflight">3 · In flight: doors closed to doors open</option>
+<option value="#loop">4 · From incident to fit-to-fly decision</option>
+<option value="#levels">5 · Four levels of threat</option>
+<option value="#usecases">6 · Use cases</option>
+</select></label>
+</div>
+</nav>
+
+<header class="hero" id="top">
+<div class="wrap">
+<p class="eyebrow">2027 independent international privacy assessment</p>
+<h1>Passenger data, in-flight safety and fit-to-fly decisions</h1>
+<p class="lead">How passenger information is created, shared and kept across one international journey, and what an airline may lawfully do with a passenger's past behaviour on board when deciding whether to carry them again.</p>
+<div class="focus-card" role="note" aria-label="Study focus">
+<span class="badge">Study focus</span>
+<div>
+<h2>Intentional and unintentional events in flight that directly threaten the safety of flight</h2>
+<p>Whether the event was deliberate or not, preventing a repeat occurrence depends on the airline being able to understand a passenger's past behaviour, so it can decide whether that person is fit to fly with it in future. The assessment tests what the airline may record, keep, share internationally and rely on to make that decision, with or without a criminal conviction.</p>
+</div>
+</div>
+<p class="howto"><b>How to use this page:</b> use the menu or the <b>Jump to section</b> dropdown to move around. Click any heading to expand it, use <b>Expand all</b> to open a section, and use the dropdown filters to narrow what you see.</p>
+</div>
+</header>
+
+<main>
+
+<!-- 1 FOCUS -->
+<section class="sec" id="focus">
+<div class="wrap">
+<div class="sechead"><div class="secnum">1</div><div><h2>Study focus and scope</h2><p>What the assessment is for, what it covers and what it leaves out.</p></div></div>
+
+<div class="grid3">
+<div class="card"><h4>In focus</h4><p>Every event in flight, intentional or unintentional, that directly threatens the safety of flight: unruly and disruptive behaviour (Levels 1–4), onboard threats, acts of terrorism and unlawful interference, and unintentional events such as fires or behaviour from a medical cause.</p></div>
+<div class="card"><h4>The decision being tested</h4><p>Whether, on the evidence it holds about past behaviour, an airline may refuse or condition future carriage, and with what notice, review and time limit.</p></div>
+<div class="card dark"><h4>The core tension</h4><p>This international assessment rests on one premise: airlines can buy down in-flight safety and security risk from passengers if they can share passenger information across borders after a past event that risked the safety of flight, whether or not a criminal conviction was recorded. The assessment tests whether, and with what safeguards, that sharing is lawful.</p></div>
+</div>
+
+<details class="acc" style="margin-top:16px"><summary><span class="t"><b>In scope</b><span>Events, journey, data, parties and jurisdictions</span></span></summary>
+<div class="body">
+<div class="full"><h4>Events in scope</h4><div class="chips"><span class="c ops">Unruly and disruptive behaviour (Levels 1–4)</span><span class="c ops">Onboard threats, including bomb threats and hoaxes</span><span class="c ops">Acts of terrorism and unlawful interference</span><span class="c ops">Interference with crew and flight deck breaches</span><span class="c ops">Onboard theft</span><span class="c ops">Sexual misconduct and harassment</span><span class="c ops">Prohibited items, fire risks and smoking</span><span class="c ops">Unintentional events that directly threaten the safety of flight</span></div><p style="margin-top:8px">The test for inclusion: does the event, intended or not, directly threaten the safety of flight?</p></div>
+<div><h4>Journey</h4><p>All nine stages from booking to post-flight retention, with depth on the in-flight phase (doors closed to doors open).</p></div>
+<div><h4>Data</h4><p>Booking and PNR; API and travel documents; biometrics; airline evidence such as cabin crew reports, captain's reports, Air Safety Reports, witness statements, restraint logs, photos and video.</p></div>
+<div class="full"><h4>International sharing</h4><p>Sharing of passenger information across borders after a past event that risked the safety of flight: between airlines in different States, and with foreign States and industry bodies, whether or not a conviction was recorded.</p></div>
+<div><h4>Parties</h4><p>Airlines as controllers; travel agents and GDSs; airports and ground handlers; service providers; receiving States and agencies; other airlines and industry bodies.</p></div>
+<div><h4>Jurisdictions (proposed)</h4><p>EU (GDPR), United Kingdom, United States, Canada (federal and Quebec), Australia, Gulf States, Hong Kong SAR. Final list to reflect where evidence is available.</p></div>
+</div></details>
+<details class="acc"><summary><span class="t"><b>Out of scope</b><span>Kept out to keep the study focused</span></span></summary>
+<div class="body"><ul class="full">
+<li><b>Domestic information-sharing arrangements.</b> Sharing within a single State (for example a national scheme between that State's airlines) is excluded; the assessment is international.</li>
+<li>Commercial, loyalty and marketing use of passenger data, except where it is reused for safety or security.</li>
+<li>Background checks on staff and crew (covered separately).</li>
+<li>What States do with data after they receive it; the study stops at the hand-over.</li>
+<li>Legal advice to individual airlines on specific cases.</li>
+</ul></div></details>
+</div>
+</section>
+
+<!-- 2 JOURNEY -->
+<section class="sec" id="journey">
+<div class="wrap">
+<div class="sechead"><div class="secnum">2</div><div><h2>Passenger data journey: booking to arrival</h2><p>Nine stages of one international journey. Open a stage to see the data captured, who holds it, the legal frame and the question to test.</p></div></div>
+
+<div class="toolbar">
+<label>Highlight data type
+<select id="dtype">
+<option value="all">All data types</option>
+<option value="pnr">Booking / PNR</option>
+<option value="api">Travel document / API</option>
+<option value="bio">Biometric</option>
+<option value="ops">Operational &amp; security</option>
+<option value="asr">Airline evidence (incl. ASR)</option>
+</select></label>
+<label>Show
+<select id="stagefilter">
+<option value="all">All nine stages</option>
+<option value="pre">Before the flight (1–6)</option>
+<option value="air">The flight itself (7–8)</option>
+<option value="post">After arrival (9)</option>
+</select></label>
+<div class="spacer"></div>
+<button class="btn" type="button" data-expand="#journey">Expand all</button>
+<button class="btn" type="button" data-collapse="#journey">Collapse all</button>
+</div>
+<div class="legend" style="margin-bottom:12px"><span>Key:</span><span class="c pnr">Booking / PNR</span><span class="c api">Travel document / API</span><span class="c bio">Biometric</span><span class="c ops">Operational &amp; security</span><span class="c asr">Airline evidence</span></div>
+
+<nav class="strip" aria-label="Stages">
+<a href="#stage-1"><small>UP TO 11 MONTHS 29 DAYS</small>1 · Booking</a>
+<a href="#stage-2"><small>T–96H TO T–24H</small>2 · Vetting &amp; PNR</a>
+<a href="#stage-3"><small>T–30H TO T–1H</small>3 · Check-in &amp; API</a>
+<a href="#stage-4"><small>REAL TIME</small>4 · Board / no-board</a>
+<a href="#stage-5"><small>T–3H TO T–45M</small>5 · Airport</a>
+<a href="#stage-6"><small>T–45M TO T–15M</small>6 · Boarding</a>
+<a href="#stage-7"><small>DOORS CLOSED</small>7 · Flight close</a>
+<a href="#stage-8" class="crit"><small>AIRBORNE · CRITICAL</small>8 · In flight</a>
+<a href="#stage-9"><small>ON-BLOCKS ONWARD</small>9 · Arrival</a>
+</nav>
+
+<details class="acc stage" id="stage-1" data-phase="pre"><summary><span class="num">1</span><span class="t"><b>Booking</b><span>The PNR is created and travels with the passenger to every party on the route</span></span><span class="when">Up to 11 months 29 days out</span></summary>
+<div class="body">
+<div><h4>Data captured</h4><div class="chips"><span class="c pnr">Name</span><span class="c pnr">Email &amp; phone</span><span class="c pnr">Multi-sector itinerary: domestic &amp; international</span><span class="c pnr">Payment</span><span class="c pnr">Frequent flyer no.</span><span class="c pnr">SSR / OSI remarks: meals, mobility, medical</span><span class="c pnr">Travel companions</span><span class="c pnr">Agent, IP &amp; device</span><span class="c pnr">Emergency contact (used after an accident)</span></div></div>
+<div><h4>Held / shared with</h4><p>Airline (controller), travel agent or OTA, GDS, payment provider, codeshare and interline partners.</p></div>
+<div><h4>Legal frame</h4><p>Contract of carriage; national privacy law (GDPR, PIPEDA / Quebec Law 25, etc.); PCI DSS for card data.</p></div>
+<div><h4>Fit-to-fly link</h4><p>The first point where a past-behaviour record could be matched to a new booking.</p></div>
+<div class="focusq full"><h4>Question to test</h4><p>One PNR spans every sector, so each State on the route may receive it, domestic legs included. SSRs and free text can reveal health or religion.</p></div>
+</div></details>
+
+<details class="acc stage" id="stage-2" data-phase="pre"><summary><span class="num">2</span><span class="t"><b>Pre-departure vetting &amp; PNR push</b><span>Governments receive the PNR and run watchlist and authorisation checks</span></span><span class="when">T–96h to T–24h</span></summary>
+<div class="body">
+<div><h4>Data captured</h4><div class="chips"><span class="c pnr">Full PNR record</span><span class="c api">Secure Flight data: name, DOB, gender, redress no.</span><span class="c api">Travel authorisation status</span><span class="c ops">Watchlist match result</span></div></div>
+<div><h4>Held / shared with</h4><p>Passenger Information Units (EU), TSA and CBP (US), CBSA (Canada) and other States, by scheduled PNRGOV push; TSA Secure Flight from T–72h.</p></div>
+<div><h4>Legal frame</h4><p>ICAO Annex 9 PNR SARPs and Doc 9944; EU PNR Directive 2016/681; bilateral PNR agreements.</p></div>
+<div class="focusq"><h4>Question to test</h4><p>Conflicts between origin and destination law; filtering of sensitive data; retention from 5 years (EU) to 15 years (US).</p></div>
+</div></details>
+
+<details class="acc stage" id="stage-3" data-phase="pre"><summary><span class="num">3</span><span class="t"><b>Online check-in &amp; API capture</b><span>Passport and identity details are collected and checked</span></span><span class="when">T–30h to T–1h</span></summary>
+<div class="body">
+<div><h4>Data captured</h4><div class="chips"><span class="c api">Passport no.</span><span class="c api">Nationality</span><span class="c api">Date of birth &amp; sex</span><span class="c api">Document expiry &amp; issuer</span><span class="c api">Visa / residence</span><span class="c api">Destination address</span><span class="c bio">Chip read / selfie match</span><span class="c ops">Seat &amp; boarding pass (BCBP)</span></div></div>
+<div><h4>Held / shared with</h4><p>Airline departure control system, check-in app and kiosk vendors, document-scanning providers.</p></div>
+<div><h4>Legal frame</h4><p>ICAO Annex 9 API Standard; carrier liability and fines; EU API Regulation 2025/12.</p></div>
+<div><h4>Fit-to-fly link</h4><p>Verified identity is what lets an airline match a passenger reliably to a past incident record.</p></div>
+<div class="focusq full"><h4>Question to test</h4><p>Accuracy of self-declared data; third-party scanning of passports and faces; app tracking and consent.</p></div>
+</div></details>
+
+<details class="acc stage" id="stage-4" data-phase="pre"><summary><span class="num">4</span><span class="t"><b>Interactive API: board / no-board</b><span>Governments return a real-time decision for each passenger</span></span><span class="when">Real time, at check-in</span></summary>
+<div class="body">
+<div><h4>Data captured</h4><div class="chips"><span class="c api">API record per passenger</span><span class="c ops">Government response: OK to board, no-board, contact authority</span><span class="c ops">Inhibited boarding pass</span></div></div>
+<div><h4>Held / shared with</h4><p>Destination States (e.g. US, Canada, UK, Australia) and some departure States, through messaging service providers; EU router as it comes into use.</p></div>
+<div><h4>Legal frame</h4><p>ICAO Annex 9 iAPI provisions; national border law; EU API Regulations 2025/12 and 2025/13.</p></div>
+<div class="focusq"><h4>Question to test</h4><p>Automated decisions with no reason given to agent or passenger. Name-match errors, redress and the airline's role.</p></div>
+</div></details>
+
+<details class="acc stage" id="stage-5" data-phase="pre"><summary><span class="num">5</span><span class="t"><b>Airport: bag drop &amp; screening</b><span>Many controllers handle the passenger at one site</span></span><span class="when">T–3h to T–45m</span></summary>
+<div class="body">
+<div><h4>Data captured</h4><div class="chips"><span class="c bio">Face enrolment (biometric journey, e-gates)</span><span class="c ops">Boarding-pass scan at screening</span><span class="c ops">Baggage message: name, tag, flight</span><span class="c ops">Screening outcomes &amp; selectee flags</span><span class="c ops">CCTV</span></div></div>
+<div><h4>Held / shared with</h4><p>Airline, airport operator, ground handler, screening authority, biometric platform provider.</p></div>
+<div><h4>Legal frame</h4><p>ICAO Annex 17; national aviation security programmes; biometric and consent rules.</p></div>
+<div class="focusq"><h4>Question to test</h4><p>Biometric templates: consent, retention, deletion and an equal opt-out route.</p></div>
+</div></details>
+
+<details class="acc stage" id="stage-6" data-phase="pre"><summary><span class="num">6</span><span class="t"><b>Boarding</b><span>The last point to refuse carriage before the doors close</span></span><span class="when">T–45m to T–15m</span></summary>
+<div class="body">
+<div><h4>Data captured</h4><div class="chips"><span class="c bio">Biometric boarding match</span><span class="c api">Document check at gate</span><span class="c ops">Boarded / no-show / offload reconciliation</span><span class="c ops">Denied-boarding record, incl. disruptive behaviour or intoxication</span></div></div>
+<div><h4>Held / shared with</h4><p>Airline departure control, gate agents, ground handler; US CBP biometric exit on US departures.</p></div>
+<div><h4>Legal frame</h4><p>ICAO Annexes 9 and 17; carrier obligations; passenger rights rules on denied boarding.</p></div>
+<div><h4>Fit-to-fly link</h4><p>Where a fit-to-fly decision is applied in practice, and where behaviour at the gate is itself recorded.</p></div>
+<div class="focusq full"><h4>Question to test</h4><p>When boarding is refused for safety reasons, what is recorded, for how long, and who sees it?</p></div>
+</div></details>
+
+<details class="acc stage" id="stage-7" data-phase="air"><summary><span class="num">7</span><span class="t"><b>Flight close &amp; final transmissions</b><span>The fullest data transmissions; crew receive the passenger list</span></span><span class="when">Doors closed / wheels-off</span></summary>
+<div class="body">
+<div><h4>Data captured</h4><div class="chips"><span class="c api">Final API manifest: passengers &amp; crew</span><span class="c pnr">PNR push at flight close</span><span class="c pnr">Passenger list to crew: names, seats, SSRs, PRM, infants</span><span class="c ops">Headcount, load &amp; trim</span></div></div>
+<div><h4>Held / shared with</h4><p>Destination and departure States; operating crew devices; destination station.</p></div>
+<div><h4>Legal frame</h4><p>ICAO Annex 9 API / PNR; EU PNR Directive Art. 8 (push at flight close); ICAO Annex 6.</p></div>
+<div class="focusq"><h4>Question to test</h4><p>Crew devices carry health-related SSRs offline: device security and wipe after flight.</p></div>
+</div></details>
+
+<details class="acc stage crit" id="stage-8" data-phase="air" open><summary><span class="num">8</span><span class="t"><b>In flight: doors closed to doors open <span class="tag red">Critical · study focus</span></b><span>Safety-of-flight events happen here, and airline evidence is created</span></span><span class="when">Airborne</span></summary>
+<div class="body">
+<div><h4>Data captured</h4><div class="chips"><span class="c ops">Unruly passenger &amp; cabin theft reports</span><span class="c pnr">Name, seat &amp; PNR sent to ground before landing</span><span class="c api">Passport &amp; nationality from API</span><span class="c ops">Witness names &amp; seats</span><span class="c asr">Air Safety Report (SMS)</span><span class="c asr">Captain's report</span><span class="c asr">Cabin crew incident report</span><span class="c ops">Medical events, Wi-Fi &amp; IFE use</span></div></div>
+<div><h4>Held / shared with</h4><p>Crew; airline operations, safety and security teams; then landing-State police and border authorities, by air-to-ground message before doors open.</p></div>
+<div><h4>Legal frame</h4><p><b>ICAO Annex 17</b> (in-flight security measures; unruly passengers; acts of unlawful interference); Tokyo Convention 1963 and Montreal Protocol 2014; ICAO Annex 19 (safety management) and Annex 13 (occurrence classification); national privacy law.</p></div>
+<div><h4>Fit-to-fly link</h4><p>The evidence created here is what an airline relies on later to judge whether the passenger is fit to fly.</p></div>
+<div class="focusq full"><h4>Question to test</h4><p>Which State's law governs a disclosure made in the air, and may the airline keep and rely on offence-related evidence when no charge follows? <a class="more" href="#inflight">See section 3 →</a> <a class="more" href="#levels">See the four levels →</a></p></div>
+</div></details>
+
+<details class="acc stage" id="stage-9" data-phase="post"><summary><span class="num">9</span><span class="t"><b>Arrival &amp; post-flight</b><span>Hand-over to authorities, reporting and retention</span></span><span class="when">On-blocks to retention end</span></summary>
+<div class="body">
+<div><h4>Data captured</h4><div class="chips"><span class="c bio">Border biometrics (e.g. EU EES, e-gates)</span><span class="c api">Customs &amp; entry declarations</span><span class="c ops">Incident handover to police</span><span class="c asr">Air Safety Report to safety authority</span><span class="c ops">Bag claims &amp; complaints</span><span class="c pnr">Loyalty &amp; analytics reuse</span></div></div>
+<div><h4>Held / shared with</h4><p>Destination border and customs agencies, police, safety authority, airline customer and security teams.</p></div>
+<div><h4>Legal frame</h4><p>Destination State law; API / PNR retention rules; mandatory occurrence reporting; data subject rights.</p></div>
+<div><h4>Fit-to-fly link</h4><p>The airline decides what to keep about the passenger's behaviour and for how long. <a class="more" href="#loop">See section 4 →</a></p></div>
+<div class="focusq full"><h4>Question to test</h4><p>Who deletes what, and when? Access requests across many controllers; reuse beyond safety and security.</p></div>
+</div></details>
+</div>
+</section>
+
+<!-- 3 IN FLIGHT -->
+<section class="sec" id="inflight">
+<div class="wrap">
+<div class="sechead"><div class="secnum">3</div><div><h2>In flight: doors closed to doors open</h2><p>Under the Tokyo Convention as amended by the Montreal Protocol 2014, the aircraft is in flight from the moment its external doors close after embarkation until a door opens for disembarkation. In that window the airline may send a passenger's name, seat and identity to the ground before landing.</p></div></div>
+
+<div class="raillab"><span>◀ In flight under the Montreal Protocol 2014: doors closed → door opened ▶</span><span>On the ground</span></div>
+<div class="steprail" aria-hidden="true"></div>
+<ol class="steps" style="list-style:none;padding:0;margin:0">
+<li class="step"><span class="sn">8.1 · DOORS CLOSED</span><h4>In flight begins</h4><p>The commander's powers apply. Crew hold the passenger list on board.</p><div class="chips"><span class="c pnr">Names, seats, SSRs</span></div></li>
+<li class="step"><span class="sn">8.2 · ANY TIME AIRBORNE</span><h4>Event affecting safety of flight</h4><p>Unruly behaviour, interference with crew, assault, theft. <a href="#levels">Four levels →</a></p><div class="chips"><span class="c asr">Cabin crew incident report</span><span class="c ops">Witnesses, photos</span></div></li>
+<li class="step"><span class="sn">8.3 · MINUTES</span><h4>Commander decides</h4><p>Restraint, disembarkation or delivery to authorities; person identified from the list and API.</p><div class="chips"><span class="c api">DOB, nationality, passport</span><span class="c asr">Restraint log</span></div></li>
+<li class="step"><span class="sn">8.4 · MINUTES</span><h4>Air-to-ground message</h4><p>To the airline's operations and security desk by datalink, satcom voice or onboard connectivity.</p><div class="chips"><span class="c pnr">Name, seat, PNR</span><span class="c ops">Nature of incident</span></div></li>
+<li class="step key"><span class="sn">8.5 · BEFORE LANDING</span><h4>Ground authorities notified</h4><p>Details passed to police and border authorities at the destination or diversion airport. The main disclosure to test.</p><div class="chips"><span class="c api">Passport &amp; nationality</span><span class="c ops">Allegation &amp; witnesses</span></div></li>
+<li class="step"><span class="sn">8.6 · DOOR OPENS</span><h4>Police meet the aircraft</h4><p>The seat number is used to find the person. In flight ends when a door opens.</p><div class="chips"><span class="c ops">Person handed over</span></div></li>
+<li class="step ground"><span class="sn">8.7 · AFTER DOORS OPEN</span><h4>Delivery, evidence &amp; reporting</h4><p>Evidence handed over; reports filed; airline records retained.</p><div class="chips"><span class="c asr">Air Safety Report</span><span class="c asr">Captain's report</span><span class="c asr">Statements, video</span></div></li>
+</ol>
+
+<h3 class="sub">Details</h3>
+<div class="toolbar"><div class="hint">Open the panels below for jurisdiction, data and evidence.</div><div class="spacer"></div><button class="btn" type="button" data-expand="#inflight">Expand all</button><button class="btn" type="button" data-collapse="#inflight">Collapse all</button></div>
+
+<details class="acc" open><summary><span class="t"><b>Airline evidence, including the Air Safety Report</b><span>What the airline holds after an in-flight event</span></span></summary>
+<div class="body">
+<div class="full"><p>The Air Safety Report is part of the airline's evidence. Filed by the captain through the safety management system, it sits alongside the cabin crew incident report, the captain's report, witness statements, the restraint log and any photos or video.</p></div>
+<div><h4>What the evidence contains</h4><p>Often the passenger's name and seat, witnesses, crew, the sequence of events and actions taken.</p></div>
+<div><h4>Where it goes</h4><p>Airline safety and security teams; the safety authority under mandatory occurrence reporting (in the EU, within 72 hours of becoming aware); police where the event is handed over.</p></div>
+<div><h4>How safety data is protected</h4><p>ICAO Annex 19 limits use of safety data to safety purposes unless an exception applies. EU rules add de-identification and Just Culture.</p></div>
+<div class="focusq"><h4>Question to test</h4><p>How may the airline use its evidence, including the Air Safety Report, for a future fit-to-fly decision while respecting Annex 19 protections?</p></div>
+</div></details>
+
+<details class="acc"><summary><span class="t"><b>Whose law governs a disclosure made in the air?</b><span>Several States may claim jurisdiction over the same event</span></span></summary>
+<div class="body">
+<div><h4>State of registration</h4><p>Has jurisdiction over offences on board under the original Convention.</p></div>
+<div><h4>State of the operator</h4><p>Added by the 2014 Protocol. Can differ from registration on leased aircraft.</p></div>
+<div><h4>State of landing</h4><p>Added by the 2014 Protocol, and usually the recipient of the pre-landing notice. A diversion changes which State this is.</p></div>
+<div><h4>State overflown</h4><p>Limited grounds only, such as effects on its territory, its nationals or its security.</p></div>
+<div><h4>Nationality and residence</h4><p>Privacy law may follow the passenger, victim or witness, whatever the route.</p></div>
+<div><h4>Ratification</h4><p>Not every State is party to the 2014 Protocol. Check each State's status for every route in scope.</p></div>
+</div></details>
+
+<details class="acc"><summary><span class="t"><b>What may leave the aircraft before doors open</b><span>Data about the person, other people and evidence</span></span></summary>
+<div class="body">
+<div><h4>About the person involved</h4><div class="chips"><span class="c pnr">Name</span><span class="c pnr">Seat &amp; row</span><span class="c pnr">PNR &amp; itinerary</span><span class="c api">DOB &amp; nationality</span><span class="c api">Passport no.</span><span class="c ops">Description</span><span class="c ops">Alleged act</span><span class="c ops">Intoxication or medical state</span></div></div>
+<div><h4>About other people</h4><div class="chips"><span class="c ops">Victims: names, seats, injuries</span><span class="c ops">Witnesses: names, seats, contact</span><span class="c pnr">Companions on the booking, incl. minors</span><span class="c ops">Crew names &amp; roles</span></div></div>
+<div><h4>Evidence</h4><div class="chips"><span class="c asr">Air Safety Report</span><span class="c asr">Captain's report</span><span class="c asr">Restraint log</span><span class="c ops">Photos &amp; video</span><span class="c ops">Written statements</span></div></div>
+<div><h4>Channels</h4><div class="chips"><span class="c ops">Datalink messages</span><span class="c ops">Satcom voice</span><span class="c ops">Crew devices &amp; messaging apps</span><span class="c ops">Station email or phone</span></div></div>
+</div></details>
+</div>
+</section>
+
+<!-- 4 LOOP -->
+<section class="sec" id="loop">
+<div class="wrap">
+<div class="sechead"><div class="secnum">4</div><div><h2>From incident to fit-to-fly decision</h2><p>How an event on one flight becomes evidence that informs whether the airline carries the passenger again. Each arrow is a point where personal data is created, kept or shared.</p></div></div>
+<ol class="loop" style="list-style:none;padding:0;margin:0">
+<li class="lp"><span class="k">Step 1</span><h4>Event in flight</h4><p>Behaviour that bears on the safety of flight.</p></li>
+<li class="lp"><span class="k">Step 2</span><h4>Crew response &amp; level</h4><p>De-escalation, warning or restraint; Level 1–4 assigned.</p></li>
+<li class="lp ev"><span class="k" style="color:#0E5A3C">Step 3</span><h4>Airline evidence</h4><p>Cabin crew report, captain's report, Air Safety Report, statements, video.</p></li>
+<li class="lp"><span class="k">Step 4</span><h4>Classification</h4><p>Annex 17 security occurrence or incident; Annex 13 occurrence to accident.</p></li>
+<li class="lp"><span class="k">Step 5</span><h4>Record of past behaviour</h4><p>What the airline keeps, for how long, and who may see it.</p></li>
+<li class="lp decide"><span class="k">Step 6</span><h4>Fit-to-fly decision</h4><p>At a later booking, check-in or boarding: carry, carry with conditions, or refuse.</p></li>
+<li class="lp"><span class="k">Step 7</span><h4>Notice, review &amp; appeal</h4><p>Reasons given, appeal heard, ban reviewed and ended.</p></li>
+</ol>
+<p class="loopback"><b>Loop back:</b> a fit-to-fly decision is applied through the journey stages: matched at booking (stage 1), confirmed against verified identity at check-in (stage 3) and enforced at boarding (stage 6).</p>
+
+<details class="acc" style="margin-top:16px"><summary><span class="t"><b>Where international sharing enters the loop</b><span>The premise the assessment tests</span></span></summary>
+<div class="body">
+<div class="full"><p>The premise: sharing a past-behaviour record across borders lets another airline make its own fit-to-fly decision and so buys down in-flight risk, with or without a conviction. Domestic arrangements are out of scope.</p></div>
+<div><h4>Between airlines in different States</h4><p>Sharing past-behaviour records with foreign partners or alliances, or through a multi-State regional scheme.</p></div>
+<div><h4>Through a government channel</h4><p>A State acts as the conduit for sharing data with other States and their airlines.</p></div>
+<div><h4>With industry bodies</h4><p>Whether an industry body may receive or hold such data at all.</p></div>
+<div class="focusq"><h4>Question to test</h4><p>May a receiving airline refuse carriage on shared data alone, or only on its own cause?</p></div>
+</div></details>
+</div>
+</section>
+
+<!-- 5 LEVELS -->
+<section class="sec" id="levels">
+<div class="wrap">
+<div class="sechead"><div class="secnum">5</div><div><h2>Four levels of threat: evidence, classification and offences</h2><p>Crew classify an incident by level, the airline's documents record it, and the same conduct maps to different security, safety and criminal categories. The level is an operational call made in the cabin, not a legal finding.</p></div></div>
+
+<h3 class="sub">5.1 Choose a level</h3>
+<div class="toolbar">
+<label>Level
+<select id="lvsel" aria-controls="lvpanels">
+<option value="1">Level 1 · Disruptive behaviour (verbal)</option>
+<option value="2">Level 2 · Physically abusive behaviour</option>
+<option value="3">Level 3 · Life-threatening behaviour</option>
+<option value="4">Level 4 · Flight crew compartment breach</option>
+</select></label>
+<div class="lvbtns" role="group" aria-label="Level">
+<button type="button" class="lvbtn lv1" data-lv="1" aria-pressed="true">Level 1</button>
+<button type="button" class="lvbtn lv2" data-lv="2" aria-pressed="false">Level 2</button>
+<button type="button" class="lvbtn lv3" data-lv="3" aria-pressed="false">Level 3</button>
+<button type="button" class="lvbtn lv4" data-lv="4" aria-pressed="false">Level 4</button>
+</div>
+</div>
+
+<div id="lvpanels" aria-live="polite">
+<div class="lvcard show" data-lv="1">
+<div class="lvhead lv1"><small>LEVEL 1</small><h4>Disruptive behaviour (verbal)</h4></div>
+<div class="lvrows">
+<div class="rh">What it looks like</div><div>Verbal abuse or threats, refusing crew instructions, intoxication, harassment. No physical contact.</div>
+<div class="rh">Crew response</div><div>De-escalate, stop alcohol service, give a verbal then written warning. Captain informed.</div>
+<div class="rh">Airline evidence<small>Held by the operator</small></div><div><div class="chips"><span class="c asr">Cabin crew incident report</span><span class="c asr">Air Safety Report (SMS occurrence)</span><span class="c asr">Written warning notice</span><span class="c ops">Alcohol service record</span></div></div>
+<div class="rh">Annex 17 (security)</div><div>Below the reporting threshold; logged by the airline as a security occurrence.</div>
+<div class="rh">Annex 13 (safety)</div><div>Occurrence: a lower-severity SMS event, with no safety consequence unless it escalates.</div>
+<div class="rh">Personal data</div><div>Name, seat, PNR and the crew's account. Mostly stays with the airline.</div>
+<div class="rh">Fit-to-fly question</div><div class="q">Should a single verbal incident ever affect future travel, or only a repeated pattern? Often no offence is charged, yet the airline keeps a record.</div>
+</div></div>
+
+<div class="lvcard" data-lv="2">
+<div class="lvhead lv2"><small>LEVEL 2</small><h4>Physically abusive behaviour</h4></div>
+<div class="lvrows">
+<div class="rh">What it looks like</div><div>Pushing, hitting, grabbing, kicking, inappropriate touching, threats and intimidation, damage to cabin property.</div>
+<div class="rh">Crew response</div><div>Captain decides on further action; restraint possible; police may be requested on arrival.</div>
+<div class="rh">Airline evidence<small>Held by the operator</small></div><div><div class="chips"><span class="c asr">All Level 1 records</span><span class="c asr">Air Safety Report</span><span class="c asr">Captain's report</span><span class="c asr">Crew &amp; passenger witness statements</span><span class="c ops">Photos &amp; video</span><span class="c ops">First-aid &amp; injury record</span></div></div>
+<div class="rh">Annex 17 (security)</div><div>Below the taxonomy threshold unless it becomes interference with crew; logged as a security occurrence ("unruly behaviour").</div>
+<div class="rh">Annex 13 (safety)</div><div>Incident: behaviour that could affect safety but has not yet; may be investigated within the SMS.</div>
+<div class="rh">Personal data</div><div>Adds victims, witnesses, injuries and images. May go to police at destination.</div>
+<div class="rh">Fit-to-fly question</div><div class="q">How long may the airline rely on the record, and is a time-limited refusal proportionate without a charge?</div>
+</div></div>
+
+<div class="lvcard" data-lv="3">
+<div class="lvhead lv3"><small>LEVEL 3</small><h4>Life-threatening behaviour or display of a weapon</h4></div>
+<div class="lvrows">
+<div class="rh">What it looks like</div><div>Serious assault or injury, use or display of a weapon, attempts to open exits, tampering with safety equipment or aircraft systems.</div>
+<div class="rh">Crew response</div><div>Restraint; diversion considered; notice to the landing State before landing; police meet the aircraft.</div>
+<div class="rh">Airline evidence<small>Held by the operator</small></div><div><div class="chips"><span class="c asr">All Level 2 records</span><span class="c asr">Air Safety Report (mandatory occurrence report)</span><span class="c asr">Restraint log</span><span class="c ops">Pre-landing notice to State</span><span class="c ops">Police handover form</span><span class="c ops">Diversion record</span></div></div>
+<div class="rh">Annex 17 (security)</div><div>Security incident under in-flight security measures ("unruly passenger"); the State may designate an act of unlawful interference.</div>
+<div class="rh">Annex 13 (safety)</div><div>Serious incident: security and safety overlap; mandatory reporting.</div>
+<div class="rh">Personal data</div><div>Adds identity documents and restraint details. Sent to the landing State before doors open.</div>
+<div class="rh">Fit-to-fly question</div><div class="q">On what evidence may a ban rest when no charge follows, and how are safety reports and police files kept apart?</div>
+</div></div>
+
+<div class="lvcard" data-lv="4">
+<div class="lvhead lv4"><small>LEVEL 4</small><h4>Attempted or actual breach of the flight crew compartment</h4></div>
+<div class="lvrows">
+<div class="rh">What it looks like</div><div>Forcing or trying to force the flight deck door, attempted hijacking, weapons use, actions that jeopardise control of the aircraft.</div>
+<div class="rh">Crew response</div><div>Flight deck secured; emergency and security procedures; State authorities alerted; possible diversion.</div>
+<div class="rh">Airline evidence<small>Held by the operator</small></div><div><div class="chips"><span class="c asr">All Level 3 records</span><span class="c asr">Air Safety Report</span><span class="c ops">Security incident report to national authority</span><span class="c ops">Flight deck door event data</span><span class="c ops">Flight recorder data (protected)</span><span class="c ops">AVSEC investigation file</span></div></div>
+<div class="rh">Annex 17 (security)</div><div>Confirmed security incident; likely to be designated an act of unlawful interference by the State.</div>
+<div class="rh">Annex 13 (safety)</div><div>Serious incident or accident, depending on outcome; triggers Annex 17 and Annex 13 reporting.</div>
+<div class="rh">Personal data</div><div>Full identity and security data to several States' security and police agencies.</div>
+<div class="rh">Fit-to-fly question</div><div class="q">Where the State acts, does the airline still need its own record, and how is security-classified material handled?</div>
+</div></div>
+</div>
+<p class="note">Annex 17 and Annex 13 classifications from an industry mapping of unruly passenger levels to the Annex 17 taxonomy and Annex 13 safety categories. Levels from the ICAO Security Manual (Doc 8973).</p>
+
+<h3 class="sub">5.2 Offences by jurisdiction</h3>
+<div class="toolbar">
+<label>Jurisdiction
+<select id="jsel" aria-controls="jpanel">
+<option value="treaty">Treaty baseline (ICAO conventions)</option>
+<option value="ca">Canada</option>
+<option value="us">United States</option>
+<option value="uk">United Kingdom</option>
+<option value="au">Australia</option>
+</select></label>
+<div class="hint">Indicative examples only. Provisions and penalties must be confirmed by counsel in each State.</div>
+</div>
+<div id="jpanel" aria-live="polite">
+<div class="juris" data-j="treaty"><div class="card"><small>LEVEL 1</small><p><b>Montreal Protocol 2014</b> encourages States to act against refusal to follow the commander's lawful safety instructions.</p></div><div class="card"><small>LEVEL 2</small><p><b>Montreal Protocol 2014</b> encourages States to act against physical assault, or threat of it, on crew.</p></div><div class="card"><small>LEVEL 3</small><p><b>Montreal Convention 1971</b> (violence on board likely to endanger safety); <b>Beijing Convention 2010</b>.</p></div><div class="card"><small>LEVEL 4</small><p><b>Hague Convention 1970</b> (unlawful seizure); <b>Beijing Protocol 2010</b>.</p></div></div>
+<div class="juris" data-j="ca" hidden><div class="card"><small>LEVEL 1</small><p><b>Aeronautics Act s.7.41</b>: intentional behaviour that endangers safety by interfering with crew. Up to $100,000 and 5 years on indictment.</p></div><div class="card"><small>LEVEL 2</small><p><b>Aeronautics Act s.7.41</b>; <b>Criminal Code</b> assault, extended to aircraft by s.7.</p></div><div class="card"><small>LEVEL 3</small><p><b>Criminal Code s.77(a)</b>: act of violence on board an aircraft in flight likely to endanger its safety (up to life).</p></div><div class="card"><small>LEVEL 4</small><p><b>Criminal Code s.76</b>: seizing or exercising control of an aircraft by force, threat or intimidation.</p></div></div>
+<div class="juris" data-j="us" hidden><div class="card"><small>LEVEL 1</small><p><b>49 U.S.C. §46504</b>: intimidating crew so as to interfere with duties (up to 20 years). FAA civil penalties.</p></div><div class="card"><small>LEVEL 2</small><p><b>49 U.S.C. §46504</b> (assault on crew); <b>§46506</b> applies federal assault laws on board.</p></div><div class="card"><small>LEVEL 3</small><p><b>§46504</b> with a dangerous weapon: any term of years or life.</p></div><div class="card"><small>LEVEL 4</small><p><b>49 U.S.C. §46502</b>: aircraft piracy, at least 20 years.</p></div></div>
+<div class="juris" data-j="uk" hidden><div class="card"><small>LEVEL 1</small><p><b>Air Navigation Order 2016</b>: acting in a disruptive manner; drunkenness in aircraft.</p></div><div class="card"><small>LEVEL 2</small><p>Ordinary assault offences, applied on board by the <b>Civil Aviation Act 1982 s.92</b>; ANO art. 240 (endangering).</p></div><div class="card"><small>LEVEL 3</small><p><b>ANO art. 240</b>: recklessly or negligently endangering an aircraft or anyone in it; serious assault offences.</p></div><div class="card"><small>LEVEL 4</small><p><b>Aviation Security Act 1982</b>: hijacking and endangering the safety of aircraft.</p></div></div>
+<div class="juris" data-j="au" hidden><div class="card"><small>LEVEL 1</small><p><b>Civil Aviation Safety Regulations</b>: complying with crew instructions, offensive or disorderly behaviour.</p></div><div class="card"><small>LEVEL 2</small><p><b>Crimes (Aviation) Act 1991</b>: assaulting crew (ss.20A, 21).</p></div><div class="card"><small>LEVEL 3</small><p><b>Crimes (Aviation) Act 1991</b>: endangering safety of aircraft (ss.22, 22A); threats (s.24).</p></div><div class="card"><small>LEVEL 4</small><p><b>Crimes (Aviation) Act 1991</b>: hijacking offences.</p></div></div>
+</div>
+
+<details class="acc" style="margin-top:18px"><summary><span class="t"><b>Compare all four levels side by side</b><span>One table: evidence, Annex 17, Annex 13 and data</span></span></summary>
+<div style="padding:14px" class="tablewrap"><table>
+<thead><tr><th>Level</th><th>Airline evidence</th><th>Annex 17 (security)</th><th>Annex 13 (safety)</th><th>Personal data</th></tr></thead>
+<tbody>
+<tr><td><b>1 · Disruptive (verbal)</b></td><td>Cabin crew report, Air Safety Report, written warning</td><td>Below threshold; security occurrence</td><td>Occurrence</td><td>Mostly stays with the airline</td></tr>
+<tr><td><b>2 · Physically abusive</b></td><td>+ captain's report, witness statements, photos, injury record</td><td>Below taxonomy threshold unless crew interference; security occurrence</td><td>Incident</td><td>May go to police at destination</td></tr>
+<tr><td><b>3 · Life-threatening</b></td><td>+ mandatory occurrence report, restraint log, police handover</td><td>Security incident; possible act of unlawful interference</td><td>Serious incident</td><td>Sent to landing State before doors open</td></tr>
+<tr><td><b>4 · Flight deck breach</b></td><td>+ security report to State, door data, protected recorder data</td><td>Confirmed security incident; likely act of unlawful interference</td><td>Serious incident or accident</td><td>To several States' agencies</td></tr>
+</tbody></table></div></details>
+
+<div class="callouts">
+<div class="callout"><h4>Levels are not legal findings</h4><p>Crew set the level in the moment. The assessor should test how operator documents record the level and whether it is ever revised.</p></div>
+<div class="callout"><h4>States define levels differently</h4><p>ICAO's four levels are guidance. Some States write their own level definitions into regulation, which may not match an airline's manual.</p></div>
+<div class="callout"><h4>Operator evidence is available</h4><p>Airline manuals, report forms, Air Safety Reports and de-identified sample records can be given to the assessor to trace each level from cabin to decision.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 6 USE CASES -->
+<section class="sec" id="usecases">
+<div class="wrap">
+<div class="sechead"><div class="secnum">6</div><div><h2>Use cases</h2><p>The in-flight events at the centre of the study, the decision mechanism they feed, and related cases that share the same data.</p></div></div>
+<div class="toolbar">
+<label>Show
+<select id="ucsel">
+<option value="all">All use cases</option>
+<option value="focus">In-flight events (study focus)</option>
+<option value="decision">Fit-to-fly decisions</option>
+<option value="related">Related cases</option>
+</select></label>
+<div class="spacer"></div>
+<button class="btn" type="button" data-expand="#usecases">Expand all</button>
+<button class="btn" type="button" data-collapse="#usecases">Collapse all</button>
+</div>
+
+<div class="ucgroup" data-uc="focus"><h3>In-flight events · study focus</h3>
+<details class="acc"><summary><span class="num">A</span><span class="t"><b>Unruly and disruptive passengers <span class="tag yel">Intentional</span></b><span>Levels 1–4; the largest group of in-flight events</span></span></summary>
+<div class="body"><div><h4>Personal data</h4><div class="chips"><span class="c pnr">Name, seat, PNR</span><span class="c api">Passport &amp; nationality</span><span class="c asr">Crew reports &amp; Air Safety Report</span><span class="c ops">Witnesses, video, restraint log</span></div></div><div><h4>Recipients &amp; legal frame</h4><p>Landing-State police before doors open; safety authority. Annex 17; Tokyo Convention and Montreal Protocol 2014; national offences.</p></div><div class="focusq full"><h4>Question to test</h4><p>Disclosure before landing, and records kept on people never charged. <a class="more" href="#levels">See the four levels →</a></p></div></div></details>
+<details class="acc"><summary><span class="num">B</span><span class="t"><b>Onboard threats <span class="tag yel">Intentional</span></b><span>Bomb threats, threats to crew or the aircraft, and hoaxes made on board</span></span></summary>
+<div class="body"><div><h4>Personal data</h4><div class="chips"><span class="c pnr">Name, seat, PNR</span><span class="c api">Identity documents</span><span class="c asr">Crew reports &amp; Air Safety Report</span><span class="c ops">Threat wording, notes, devices</span><span class="c pnr">Full passenger list to authorities</span></div></div><div><h4>Recipients &amp; legal frame</h4><p>Landing and departure States, police and security agencies, often several at speed; possible diversion. Annex 17; Tokyo Convention and Montreal Protocol 2014; national offences for threats and hoaxes.</p></div><div class="focusq full"><h4>Question to test</h4><p>Whole-flight passenger data may be shared to assess one threat. What is kept on the person who made it, and on everyone else on board?</p></div></div></details>
+<details class="acc"><summary><span class="num">C</span><span class="t"><b>Acts of terrorism and unlawful interference <span class="tag yel">Intentional</span></b><span>Attempted hijacking, sabotage, weapons, flight deck breach</span></span></summary>
+<div class="body"><div><h4>Personal data</h4><div class="chips"><span class="c api">Full identity &amp; travel history</span><span class="c pnr">PNR &amp; booking details</span><span class="c asr">All airline evidence</span><span class="c ops">Security investigation file</span><span class="c ops">Protected flight recorder data</span></div></div><div><h4>Recipients &amp; legal frame</h4><p>State security, intelligence and police agencies in several States; act of unlawful interference reporting. Annex 17; Hague Convention 1970; Montreal Convention 1971; Beijing instruments 2010.</p></div><div class="focusq full"><h4>Question to test</h4><p>Where the State leads, what may the airline keep for its own fit-to-fly decision, and how is security-classified material handled?</p></div></div></details>
+<details class="acc"><summary><span class="num">D</span><span class="t"><b>Unintentional events that threaten the safety of flight <span class="tag yel">Unintentional</span></b><span>Behaviour from a medical, mental health or medication cause; device battery fires; accidental interference with safety equipment</span></span></summary>
+<div class="body"><div><h4>Personal data</h4><div class="chips"><span class="c pnr">Name, seat, PNR</span><span class="c asr">Crew reports &amp; Air Safety Report</span><span class="c ops">Medical details from ground support</span><span class="c ops">Item or device details</span></div></div><div><h4>Recipients &amp; legal frame</h4><p>Safety authority; ground medical provider; police only where needed. Annex 19 and Annex 13 (occurrence reporting); health data rules; disability and equality law.</p></div><div class="focusq full"><h4>Question to test</h4><p>When there was no intent, may the event inform a fit-to-fly decision? How is health data protected, and how is disability discrimination avoided?</p></div></div></details>
+<details class="acc"><summary><span class="num">E</span><span class="t"><b>Onboard theft <span class="tag yel">Intentional</span></b><span>Thefts from overhead bins and bags, often by organised groups across networks</span></span></summary>
+<div class="body"><div><h4>Personal data</h4><div class="chips"><span class="c ops">Victim name, contact, property</span><span class="c pnr">Suspect name, seat, PNR</span><span class="c pnr">Booking-pattern analysis</span><span class="c asr">Crew &amp; witness accounts</span></div></div><div><h4>Recipients &amp; legal frame</h4><p>Police at landing; other airlines where intelligence is shared. Theft law of the State with jurisdiction.</p></div><div class="focusq full"><h4>Question to test</h4><p>Profiling travellers to prevent repeat theft, including whether place of birth or national origin may be a factor, and sharing suspect lists without a conviction.</p></div></div></details>
+<details class="acc"><summary><span class="num">F</span><span class="t"><b>Sexual misconduct and harassment <span class="tag yel">Intentional</span></b><span>Reports by passengers or crew; victims may be minors</span></span></summary>
+<div class="body"><div><h4>Personal data</h4><div class="chips"><span class="c ops">Victim identity &amp; account</span><span class="c pnr">Alleged offender, seat</span><span class="c ops">Seat moves, witnesses</span><span class="c ops">Medical &amp; support details</span></div></div><div><h4>Recipients &amp; legal frame</h4><p>Police at landing; victim support services. National sexual offence and child protection law.</p></div><div class="focusq full"><h4>Question to test</h4><p>Victim consent to disclosure, special-category data and minors. Who on the airline side may see the file?</p></div></div></details>
+<details class="acc"><summary><span class="num">G</span><span class="t"><b>Prohibited items, fire risks and smoking <span class="tag yel">Intentional or not</span></b><span>Weapons found on board, battery fires, vaping and smoking</span></span></summary>
+<div class="body"><div><h4>Personal data</h4><div class="chips"><span class="c pnr">Name, seat</span><span class="c asr">Crew report &amp; Air Safety Report</span><span class="c ops">Item details, photos</span></div></div><div><h4>Recipients &amp; legal frame</h4><p>Safety authority; screening authority where a screening failure is suspected; police. Annex 17; dangerous goods rules.</p></div><div class="focusq full"><h4>Question to test</h4><p>Was it deliberate, careless or accidental, and does that change what may be recorded for future travel?</p></div></div></details>
+</div>
+
+<div class="ucgroup" data-uc="decision"><h3>Fit-to-fly decisions</h3>
+<details class="acc"><summary><span class="num">H</span><span class="t"><b>Banned and denied-carriage lists <span class="tag yel">Decision mechanism</span></b><span>Where past behaviour becomes a decision about future carriage</span></span></summary>
+<div class="body"><div><h4>Personal data</h4><div class="chips"><span class="c pnr">Name, DOB, loyalty no.</span><span class="c api">Document details</span><span class="c ops">Incident summary &amp; level</span><span class="c ops">Ban length &amp; review date</span></div></div><div><h4>Recipients &amp; legal frame</h4><p>Reservations and check-in systems; codeshare and alliance partners; possibly a government-run channel. Contract of carriage; national privacy law.</p></div><div class="focusq full"><h4>Question to test</h4><p>Due process, notice and appeal; accuracy of matching; time limits; sharing a ban that rests on no conviction. <a class="more" href="#loop">See the fit-to-fly loop →</a></p></div></div></details>
+</div>
+
+<div class="ucgroup" data-uc="related"><h3>Related cases · same data, different purpose</h3>
+<details class="acc"><summary><span class="num">I</span><span class="t"><b>Accident or serious incident: Annex 13 manifest sharing <span class="tag grey">Related</span></b><span>The largest single disclosure, made under severe time pressure</span></span></summary>
+<div class="body"><div><h4>Personal data</h4><div class="chips"><span class="c pnr">Names &amp; seats of all on board</span><span class="c api">Nationality &amp; passport</span><span class="c pnr">Emergency contact from booking</span><span class="c bio">Victim identification</span></div></div><div><h4>Recipients &amp; legal frame</h4><p>Accident investigation authority, States of victims' nationality, emergency services, family assistance bodies. Annex 13; EU Regulation 996/2010 Art. 20 (list within two hours); US family assistance legislation.</p></div><div class="focusq full"><h4>Question to test</h4><p>Who gets the full manifest, who gets only their own nationals, and are families told before any public release?</p></div></div></details>
+<details class="acc"><summary><span class="num">J</span><span class="t"><b>Suspected human trafficking <span class="tag grey">Related</span></b><span>Crew report indicators to the captain, who alerts authorities</span></span></summary>
+<div class="body"><div><h4>Personal data</h4><div class="chips"><span class="c pnr">Names &amp; seats of the group</span><span class="c pnr">Ticket purchase details</span><span class="c ops">Crew observations</span></div></div><div><h4>Recipients &amp; legal frame</h4><p>Border and police authorities at destination. National anti-trafficking law.</p></div><div class="focusq full"><h4>Question to test</h4><p>Reports rest on suspicion. Risk of bias; what happens to the record when the concern is unfounded?</p></div></div></details>
+<details class="acc"><summary><span class="num">K</span><span class="t"><b>Deportees, inadmissible passengers and escorted prisoners <span class="tag grey">Related</span></b><span>Data flowing from the State to the airline</span></span></summary>
+<div class="body"><div><h4>Personal data</h4><div class="chips"><span class="c api">Identity &amp; immigration status</span><span class="c ops">State risk assessment</span><span class="c ops">Escort details</span></div></div><div><h4>Recipients &amp; legal frame</h4><p>Airline, captain and crew, then transit and destination States. ICAO Annexes 9 and 17.</p></div><div class="focusq full"><h4>Question to test</h4><p>Who is the controller, what may crew be told, and when is it deleted?</p></div></div></details>
+<details class="acc"><summary><span class="num">L</span><span class="t"><b>Other cases to confirm in or out <span class="tag grey">Related</span></b><span>Supporting list</span></span></summary>
+<div class="body"><ul class="full"><li>Smuggling: suspected drug, wildlife or cash couriers</li><li>Medical emergency or death on board</li><li>Communicable disease and contact tracing</li><li>Unaccompanied minors</li><li>Armed officers on board</li><li>Cabin CCTV and crew body-worn cameras</li></ul></div></details>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+<p>References: Tokyo Convention 1963 as amended by the Montreal Protocol 2014; ICAO Annexes 9, 13, 17 and 19; ICAO Security Manual (Doc 8973); EU Regulations 376/2014 and 996/2010. Indicative timings, examples and offences; to be validated by the independent assessor and counsel.</p>
+<p>Draft, November 2026</p>
+</div>
+</footer>
+<a class="totop" href="#top" id="totop">↑ Top</a>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  // jump menu
+  $('#jump').addEventListener('change',function(){ if(this.value){ location.hash=this.value; this.value=''; } });
+  // open a stage when linked to
+  function openHash(){ var t=location.hash&&document.getElementById(location.hash.slice(1)); if(t&&t.tagName==='DETAILS') t.open=true; }
+  window.addEventListener('hashchange',openHash); openHash();
+  $$('.strip a').forEach(function(a){ a.addEventListener('click',function(){ var t=document.getElementById(a.getAttribute('href').slice(1)); if(t) t.open=true; }); });
+  // expand / collapse
+  $$('[data-expand]').forEach(function(b){ b.addEventListener('click',function(){ $$('details.acc',$(b.dataset.expand)).forEach(function(d){ if(!d.hidden && d.offsetParent!==null) d.open=true; }); }); });
+  $$('[data-collapse]').forEach(function(b){ b.addEventListener('click',function(){ $$('details.acc',$(b.dataset.collapse)).forEach(function(d){ d.open=false; }); }); });
+  // journey filters
+  var dtype=$('#dtype'), sf=$('#stagefilter');
+  function applyJourney(){
+    var t=dtype.value, p=sf.value;
+    $$('#journey .stage').forEach(function(st){
+      st.hidden = !(p==='all' || st.dataset.phase===p);
+      var chips=$$('.c',st), any=false;
+      chips.forEach(function(c){ var m = t==='all' || c.classList.contains(t); c.classList.toggle('dim',!m); if(m) any=true; });
+      st.classList.toggle('faded', t!=='all' && !any);
+      if(t!=='all' && any && !st.hidden) st.open=true;
+    });
+  }
+  dtype.addEventListener('change',applyJourney); sf.addEventListener('change',applyJourney);
+  // levels
+  var lvsel=$('#lvsel');
+  function showLv(n){
+    lvsel.value=n;
+    $$('.lvcard').forEach(function(c){ c.classList.toggle('show', c.dataset.lv===String(n)); });
+    $$('.lvbtn').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lv===String(n)?'true':'false'); });
+  }
+  lvsel.addEventListener('change',function(){ showLv(this.value); });
+  $$('.lvbtn').forEach(function(b){ b.addEventListener('click',function(){ showLv(b.dataset.lv); }); });
+  // jurisdictions
+  $('#jsel').addEventListener('change',function(){ var v=this.value; $$('#jpanel .juris').forEach(function(j){ j.hidden = j.dataset.j!==v; }); });
+  // use cases
+  $('#ucsel').addEventListener('change',function(){ var v=this.value; $$('#usecases .ucgroup').forEach(function(g){ g.hidden = !(v==='all'||g.dataset.uc===v); }); });
+  // active nav + back to top
+  var links=$$('.navlinks a'), secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  var totop=$('#totop');
+  function onScroll(){
+    var y=window.scrollY+140, cur=null;
+    secs.forEach(function(s,i){ if(s && s.offsetTop<=y) cur=i; });
+    links.forEach(function(a,i){ a.classList.toggle('active', i===cur); });
+    totop.classList.toggle('show', window.scrollY>600);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>
